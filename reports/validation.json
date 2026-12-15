@@ -1,38 +1,38 @@
 {
  "site": "https://smtakbar.github.io/dropwatch/",
- "ranAt": "2026-11-08T15:32:55.427Z",
- "totalChecks": 53,
- "passed": 53,
+ "ranAt": "2026-12-15T07:01:02.374Z",
+ "totalChecks": 66,
+ "passed": 54,
  "fetchTimings": [
   {
    "store": "JB Hi-Fi",
    "ok": true,
-   "secs": 2
+   "secs": 28
   },
   {
    "store": "Scorptec",
-   "ok": true,
-   "secs": 51
+   "ok": false,
+   "secs": 75
   },
   {
    "store": "The Good Guys",
-   "ok": true,
-   "secs": 53
+   "ok": false,
+   "secs": 75
   },
   {
    "store": "Umart",
-   "ok": true,
-   "secs": 48
+   "ok": false,
+   "secs": 75
   },
   {
    "store": "JB Hi-Fi (2)",
-   "ok": true,
-   "secs": 48
+   "ok": false,
+   "secs": 75
   },
   {
    "store": "Scorptec (2)",
-   "ok": true,
-   "secs": 46
+   "ok": false,
+   "secs": 75
   }
  ],
  "results": [
@@ -66,7 +66,7 @@
    "check": "Single primary 'Track' call to action",
    "pass": true,
    "severity": "-",
-   "detail": "1 found: [\"Track this product\"]"
+   "detail": "1 found: [\"+ Track a price\"]"
   },
   {
    "id": "A5",
@@ -88,9 +88,9 @@
    "id": "A7",
    "area": "First run",
    "check": "Demo mode or sample data offered on an empty list",
-   "pass": true,
-   "severity": "-",
-   "detail": ""
+   "pass": false,
+   "severity": "major",
+   "detail": "empty list shows only a text prompt"
   },
   {
    "id": "A8",
@@ -130,55 +130,55 @@
    "check": "Track JB Hi-Fi product and read a price",
    "pass": true,
    "severity": "-",
-   "detail": "2s"
+   "detail": "28s"
   },
   {
    "id": "B2",
    "area": "Price fetch",
    "check": "Track Scorptec product and read a price",
-   "pass": true,
-   "severity": "-",
-   "detail": "51s"
+   "pass": false,
+   "severity": "major",
+   "detail": "no price within 75s"
   },
   {
    "id": "B3",
    "area": "Price fetch",
    "check": "Track The Good Guys product and read a price",
-   "pass": true,
-   "severity": "-",
-   "detail": "53s"
+   "pass": false,
+   "severity": "major",
+   "detail": "no price within 75s"
   },
   {
    "id": "B4",
    "area": "Price fetch",
    "check": "Track Umart product and read a price",
-   "pass": true,
-   "severity": "-",
-   "detail": "48s"
+   "pass": false,
+   "severity": "major",
+   "detail": "no price within 75s"
   },
   {
    "id": "B5",
    "area": "Price fetch",
    "check": "Track JB Hi-Fi (2) product and read a price",
-   "pass": true,
-   "severity": "-",
-   "detail": "48s"
+   "pass": false,
+   "severity": "major",
+   "detail": "no price within 75s"
   },
   {
    "id": "B6",
    "area": "Price fetch",
    "check": "Track Scorptec (2) product and read a price",
-   "pass": true,
-   "severity": "-",
-   "detail": "46s"
+   "pass": false,
+   "severity": "major",
+   "detail": "no price within 75s"
   },
   {
    "id": "B0",
    "area": "Price fetch",
    "check": "At least 5 of 6 real products return a price in the browser",
-   "pass": true,
-   "severity": "-",
-   "detail": "6/6 succeeded; median 48s"
+   "pass": false,
+   "severity": "blocker",
+   "detail": "1/6 succeeded; median 28s"
   },
   {
    "id": "B6b",
@@ -194,7 +194,7 @@
    "check": "Cards show a buy/wait verdict",
    "pass": true,
    "severity": "-",
-   "detail": "6/6 cards"
+   "detail": "4/6 cards"
   },
   {
    "id": "B8",
@@ -202,15 +202,15 @@
    "check": "Cards show a product image",
    "pass": true,
    "severity": "-",
-   "detail": "6/6 cards"
+   "detail": "4/6 cards"
   },
   {
    "id": "B9",
    "area": "Features",
    "check": "Cross-store comparison found at least one other store",
-   "pass": true,
-   "severity": "-",
-   "detail": "3/6 cards"
+   "pass": false,
+   "severity": "minor",
+   "detail": "0/6 cards"
   },
   {
    "id": "C1",
@@ -242,7 +242,7 @@
    "check": "Stale item refreshes on reopen and fires a drop notification when price fell 10%+",
    "pass": true,
    "severity": "-",
-   "detail": "1 notification(s): [\"Price drop: Remington All-in\",\"$29.00 at JB Hi-Fi\"]"
+   "detail": "1 notification(s): [\"Price drop: Remington All-in\",\"$23.00 at JB Hi-Fi\"]"
   },
   {
    "id": "D2",
@@ -250,7 +250,7 @@
    "check": "Price history accumulates across refreshes",
    "pass": true,
    "severity": "-",
-   "detail": "38 point(s)"
+   "detail": "107 point(s)"
   },
   {
    "id": "E1",
@@ -264,9 +264,9 @@
    "id": "E2",
    "area": "Mobile",
    "check": "Tap targets at least 40px tall",
-   "pass": true,
-   "severity": "-",
-   "detail": "[]"
+   "pass": false,
+   "severity": "minor",
+   "detail": "[{\"t\":\"bookmark button\",\"w\":104,\"h\":14}]"
   },
   {
    "id": "G1",
@@ -280,9 +280,9 @@
    "id": "G2",
    "area": "Regions",
    "check": "Switching region updates heading, search hint, example text and store list for all 13",
-   "pass": true,
-   "severity": "-",
-   "detail": ""
+   "pass": false,
+   "severity": "major",
+   "detail": "AU,US,GB,CA,DE,FR,JP,IN,SG,NZ,AE,BR,KR"
   },
   {
    "id": "G3",
@@ -312,8 +312,8 @@
    "id": "G6",
    "area": "Regions",
    "check": "India: add a Vijay Sales sample and read a price in rupees",
-   "pass": true,
-   "severity": "-",
+   "pass": false,
+   "severity": "major",
    "detail": ""
   },
   {
@@ -336,9 +336,9 @@
    "id": "G9",
    "area": "History",
    "check": "pricehistory.app adapter finds and reads an Indian product by name",
-   "pass": true,
-   "severity": "-",
-   "detail": "[{\"s\":\"pricehistory.app\",\"low\":19489,\"avg\":28248,\"high\":83999}]"
+   "pass": false,
+   "severity": "minor",
+   "detail": "[]"
   },
   {
    "id": "H1",
@@ -370,7 +370,7 @@
    "check": "'I bought this' shows a claim banner when the price fell below what you paid inside the window",
    "pass": true,
    "severity": "-",
-   "detail": "Price protection: it dropped $40.00 since you paid $130.00"
+   "detail": "Price protection: it dropped $40.00 (30.8%) since you paid $130.00"
   },
   {
    "id": "I2",
@@ -402,7 +402,7 @@
    "check": "Entering the price you see saves it and shows it",
    "pass": true,
    "severity": "-",
-   "detail": "📦 Blocked store test 🇦🇺 Chemist Warehouse · checked just now $89.99 Deal check: Not enough history yet (1 of 3 readin"
+   "detail": "📦 Blocked store test 🇦🇺 Chemist Warehouse · checked just now $89.99 Now $89.99 Lowest recorded $89.99 Cheapest store "
   },
   {
    "id": "J3",
@@ -434,7 +434,7 @@
    "check": "Importing the captured price adds the product with that price",
    "pass": true,
    "severity": "-",
-   "detail": "📦 Jimmy Choo Test EDP 100ml 🇦🇺 store.test · checked just now $79.99 Deal check: Not enough histor"
+   "detail": "📦 Jimmy Choo Test EDP 100ml 🇦🇺 store.test · checked just now $79.99 Now $79.99 Lowest recorded $7"
   },
   {
    "id": "K4",
@@ -448,6 +448,110 @@
    "id": "K5",
    "area": "Browser capture",
    "check": "A malicious or invalid import is rejected",
+   "pass": true,
+   "severity": "-",
+   "detail": ""
+  },
+  {
+   "id": "L1",
+   "area": "Hero",
+   "check": "Outcome-led headline, sub-headline, '+ Track a price' button and trust line",
+   "pass": true,
+   "severity": "-",
+   "detail": ""
+  },
+  {
+   "id": "L2",
+   "area": "Hero",
+   "check": "Example preview card is shown on an empty list, labelled as illustrative",
+   "pass": true,
+   "severity": "-",
+   "detail": ""
+  },
+  {
+   "id": "L3",
+   "area": "Copy",
+   "check": "No em dashes anywhere in the visible page",
+   "pass": true,
+   "severity": "-",
+   "detail": ""
+  },
+  {
+   "id": "L4",
+   "area": "Form",
+   "check": "Bad input is rejected with a message; the compare field appears only for a URL",
+   "pass": true,
+   "severity": "-",
+   "detail": "Only web links (http or https) can be tracked. | Type at least 3 characters of the product name."
+  },
+  {
+   "id": "L5",
+   "area": "Backup",
+   "check": "Restore adds valid items, skips duplicates and rejects unsafe entries",
+   "pass": true,
+   "severity": "-",
+   "detail": "1 card(s); Restored 1 item, skipped 1 already on your list, ignored 1 unreadable. Prices refresh now."
+  },
+  {
+   "id": "L6",
+   "area": "Badges",
+   "check": "Plain-English status badge replaces the deal rule label",
+   "pass": true,
+   "severity": "-",
+   "detail": "Great Deal"
+  },
+  {
+   "id": "L7",
+   "area": "Compare",
+   "check": "Card shows Now, Lowest recorded and Cheapest store side by side",
+   "pass": true,
+   "severity": "-",
+   "detail": ""
+  },
+  {
+   "id": "L8",
+   "area": "Refunds",
+   "check": "Claim banner shows dollar and percentage saved and days left",
+   "pass": true,
+   "severity": "-",
+   "detail": "Price protection: it dropped $30.00 (23.1%) since you paid $130.00"
+  },
+  {
+   "id": "L9",
+   "area": "Backup",
+   "check": "JSON backup and CSV export download with the list",
+   "pass": true,
+   "severity": "-",
+   "detail": ""
+  },
+  {
+   "id": "L10",
+   "area": "Refunds",
+   "check": "Calendar reminder (.ics) downloads with the deadline and a 2-day alarm",
+   "pass": true,
+   "severity": "-",
+   "detail": ""
+  },
+  {
+   "id": "L11",
+   "area": "Refunds",
+   "check": "Window pills (14/30/60/Custom) set the window; section is retitled",
+   "pass": true,
+   "severity": "-",
+   "detail": "Already bought it? Track price-drop refunds; 21 days"
+  },
+  {
+   "id": "L12",
+   "area": "Bookmarklet",
+   "check": "Capturing a price for a listed item says it updated and does not duplicate",
+   "pass": true,
+   "severity": "-",
+   "detail": "Updated Test bHeadphones/b: now $90.00. It was already on your list, so nothing was duplicated."
+  },
+  {
+   "id": "L13",
+   "area": "Bookmarklet",
+   "check": "Bookmarklet section is a feature, with a phone fallback tip",
    "pass": true,
    "severity": "-",
    "detail": ""

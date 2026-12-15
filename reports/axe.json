@@ -1,11 +1,5 @@
 [
  {
-  "id": "empty-table-header",
-  "impact": "minor",
-  "nodes": 3,
-  "help": "Table header text should not be empty"
- },
- {
   "id": "landmark-one-main",
   "impact": "moderate",
   "nodes": 1,

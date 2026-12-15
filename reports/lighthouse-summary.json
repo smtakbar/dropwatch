@@ -1,48 +1,44 @@
 {
  "site": "https://smtakbar.github.io/dropwatch/",
- "ranAt": "2026-11-08T15:33:09.867Z",
+ "ranAt": "2026-12-15T07:01:16.267Z",
  "mobile": {
   "scores": {
-   "performance": 82,
+   "performance": 83,
    "accessibility": 100,
    "best-practices": 100,
    "seo": 100
   },
   "metrics": {
-   "fcp_ms": 903,
-   "lcp_ms": 903,
-   "cls": 0.373,
+   "fcp_ms": 977,
+   "lcp_ms": 1000,
+   "cls": 0.363,
    "tbt_ms": 0
   },
   "layoutShifts": [
    {
     "score": 0.363,
     "node": "body > div.wrap"
-   },
-   {
-    "score": 0.01,
-    "node": "body > div.wrap > section.pub"
    }
   ],
   "failedAudits": []
  },
  "desktop": {
   "scores": {
-   "performance": 92,
+   "performance": 90,
    "accessibility": 100,
    "best-practices": 100,
    "seo": 100
   },
   "metrics": {
-   "fcp_ms": 953,
-   "lcp_ms": 1721,
-   "cls": 0.017,
+   "fcp_ms": 956,
+   "lcp_ms": 1868,
+   "cls": 0.005,
    "tbt_ms": 0
   },
   "layoutShifts": [
    {
-    "score": 0.016,
-    "node": "body > div.wrap"
+    "score": 0.005,
+    "node": "body > div.wrap > section.pub"
    },
    {
     "score": 0.001,
