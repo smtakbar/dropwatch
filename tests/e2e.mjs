@@ -260,6 +260,54 @@ await kp.goto(base + "#add=" + encodeURIComponent(kbad), { waitUntil: "load" });
 rec("K5", "Browser capture", "A malicious or invalid import is rejected", (await kp.locator("#grid .card").count()) === 1 && !(await kp.locator("#grid img[src='x']").count()), "major");
 await kctx.close();
 
+// ---- L. UX upgrades: hero copy, validation, backup/restore, badges, refund tracker
+const lctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: "en-AU", acceptDownloads: true });
+await lctx.addInitScript(() => { try { if (!localStorage.getItem("region")) localStorage.setItem("region", "AU"); } catch {} });
+const lp = await lctx.newPage();
+await lp.goto(SITEURL, { waitUntil: "load" }); await lp.waitForTimeout(2500);
+const lbody = await lp.evaluate(() => document.body.innerText);
+rec("L1", "Hero", "Outcome-led headline, sub-headline, '+ Track a price' button and trust line", /Never overpay, or miss a post-purchase price drop\./.test(lbody) && /check a discount against real price history/.test(lbody) && (await lp.textContent("#quickGo")) === "+ Track a price" && /No account\. No analytics\. Your list is stored in your browser\./.test(lbody), "major");
+rec("L2", "Hero", "Example preview card is shown on an empty list, labelled as illustrative", (await lp.isVisible("#pv")) && /illustrative numbers, not a real product/.test(lbody) && /Buy now: 18% below 60-day average/.test(lbody), "major");
+rec("L3", "Copy", "No em dashes anywhere in the visible page", !/\u2014/.test(lbody), "minor");
+await lp.fill("#quick", "javascript:alert(1)"); await lp.click("#quickGo"); await lp.click("#m-go");
+const lh1 = await lp.textContent("#m-hint");
+await lp.fill("#m-url", "ab"); await lp.click("#m-go"); const lh2 = await lp.textContent("#m-hint");
+await lp.fill("#m-url", "https://store.test/item/1"); const lrev = await lp.isVisible("#m-namebox");
+await lp.fill("#m-url", "Sony WH-1000XM5"); const lhid = !(await lp.isVisible("#m-namebox"));
+rec("L4", "Form", "Bad input is rejected with a message; the compare field appears only for a URL", /Only web links/.test(lh1) && /3 characters/.test(lh2) && lrev && lhid, "major", `${lh1} | ${lh2}`);
+await lp.click("[data-close]");
+const ldata = { app: "dropwatch", version: 1, items: [
+  { url: "https://store.test/p/1", name: "Test <b>Headphones</b>", retailer: "Test store", country: "AU", currency: "AUD", price: 100, history: [[new Date(Date.now() - 5 * 864e5).toISOString(), 130], [new Date(Date.now() - 3 * 864e5).toISOString(), 120], [new Date(Date.now() - 1 * 864e5).toISOString(), 100]], bought: { price: 130, currency: "AUD", date: new Date(Date.now() - 2 * 864e5).toISOString(), days: 14 } },
+  { url: "javascript:alert(1)" }, { url: "https://store.test/p/1", name: "duplicate" }] };
+const [lfc] = await Promise.all([lp.waitForEvent("filechooser"), lp.click("#bkRestore")]);
+await lfc.setFiles({ name: "b.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(ldata)) }); await lp.waitForTimeout(1200);
+const lcards = await lp.locator("#grid .card").count(), ltoast = await lp.textContent("#toast");
+rec("L5", "Backup", "Restore adds valid items, skips duplicates and rejects unsafe entries", lcards === 1 && /Restored 1 item, skipped 1/.test(ltoast) && !(await lp.locator("#grid .card b").filter({ hasText: "Headphones" }).count()), "major", `${lcards} card(s); ${ltoast}`);
+const ltext = await lp.locator("#grid .card").first().innerText();
+rec("L6", "Badges", "Plain-English status badge replaces the deal rule label", /(Great Deal|Fair Price|Wait|Gathering History)/.test(ltext) && !/Good deal|Above usual|Not enough history/.test(ltext), "major", ltext.match(/Great Deal|Fair Price|Wait|Gathering History/)?.[0] ?? "");
+rec("L7", "Compare", "Card shows Now, Lowest recorded and Cheapest store side by side", /Now/.test(ltext) && /Lowest recorded/.test(ltext) && /Cheapest store/.test(ltext), "major");
+rec("L8", "Refunds", "Claim banner shows dollar and percentage saved and days left", /Price protection: it dropped .* \(23\.1%\) since you paid/.test(ltext) && /day(s)? left/.test(ltext), "major", ltext.match(/Price protection[^\n]*/)?.[0] ?? "");
+const [ld1] = await Promise.all([lp.waitForEvent("download"), lp.click("#bkJson")]);
+const lj = JSON.parse(fs.readFileSync(await ld1.path(), "utf8"));
+const [ld2] = await Promise.all([lp.waitForEvent("download"), lp.click("#bkCsv")]);
+const lcsv = fs.readFileSync(await ld2.path(), "utf8");
+rec("L9", "Backup", "JSON backup and CSV export download with the list", lj.app === "dropwatch" && lj.items.length === 1 && lj.items[0].bought.price === 130 && /^name,store,country/.test(lcsv) && lcsv.trim().split(/\r?\n/).length === 2, "major");
+const [ld3] = await Promise.all([lp.waitForEvent("download"), lp.click("button:has-text('Add reminder')")]);
+const lics = fs.readFileSync(await ld3.path(), "utf8");
+rec("L10", "Refunds", "Calendar reminder (.ics) downloads with the deadline and a 2-day alarm", /BEGIN:VCALENDAR/.test(lics) && /DTSTART;VALUE=DATE:\d{8}/.test(lics) && /TRIGGER:-P2D/.test(lics) && /END:VCALENDAR/.test(lics), "major");
+await lp.click("button:has-text('Edit purchase')");
+const ltitle = await lp.textContent("#bm h2");
+await lp.click("#b-pills [data-d='60']"); const l60 = (await lp.inputValue("#b-days")) === "60";
+await lp.click("#b-pills [data-d='0']"); const lcus = await lp.isVisible("#b-days"); await lp.fill("#b-days", "21"); await lp.click("#b-go"); await lp.waitForTimeout(300);
+const ldays = await lp.evaluate(() => JSON.parse(localStorage.getItem("dw_items"))[0].bought.days);
+rec("L11", "Refunds", "Window pills (14/30/60/Custom) set the window; section is retitled", /Already bought it\? Track price-drop refunds/.test(ltitle) && l60 && lcus && ldays === 21, "major", `${ltitle}; ${ldays} days`);
+const lpay = Buffer.from(JSON.stringify({ u: "https://store.test/p/1", n: "Test", p: 90, c: "AUD" })).toString("base64");
+await lp.goto(SITEURL.split("#")[0] + "#add=" + encodeURIComponent(lpay)); await lp.waitForTimeout(2800);
+rec("L12", "Bookmarklet", "Capturing a price for a listed item says it updated and does not duplicate", /Updated .* now .*90.*already on your list/.test(await lp.textContent("#toast")) && (await lp.locator("#grid .card").count()) === 1, "major", await lp.textContent("#toast"));
+await lp.goto(SITEURL, { waitUntil: "load" }); await lp.waitForTimeout(2000);
+rec("L13", "Bookmarklet", "Bookmarklet section is a feature, with a phone fallback tip", /Log prices from any store in one click/.test(await lp.evaluate(() => document.body.innerText)) && /On a phone you cannot drag it/.test(await lp.evaluate(() => document.body.innerText)) && !!(await lp.getAttribute("#bmlink", "href")), "major");
+await lctx.close();
+
 // ---- F. Accessibility (axe-core) on the populated desktop page
 await page.addScriptTag({ content: axe.source });
 const ax = await page.evaluate(async () => { const r = await window.axe.run(document, { resultTypes: ["violations"] }); return r.violations.map((v) => ({ id: v.id, impact: v.impact, nodes: v.nodes.length, help: v.help })); });

@@ -369,11 +369,11 @@ async function refreshItem(it, rates, { offers = false, pub = null } = {}) {
 /** Transparent deal rule. Not a prediction: it only compares today's price with the last 30 days of readings. */
 function dealRule(history, price, now = Date.now()) {
   const pts = (history ?? []).map(([t, p]) => [Date.parse(t), p]).filter(([t, p]) => now - t <= 30 * 864e5 && p > 0);
-  const note = "Rule: Good deal if the price is within 3% of the 30-day low; Fair if at or below the 30-day median; otherwise Above usual. It needs 3 or more readings. This is a rule, not a forecast.";
-  if (!price || pts.length < 3) return { level: "none", label: "Not enough history yet", n: pts.length, note };
+  const note = "Rule: Great Deal if the price is within 3% of the 30-day low; Fair Price if at or below the 30-day median; otherwise Wait. It needs 3 or more price checks in 30 days. This is a rule, not a forecast.";
+  if (!price || pts.length < 3) return { level: "none", label: "Gathering History", n: pts.length, note };
   const v = pts.map((x) => x[1]), low = Math.min(...v), med = median(v);
   const level = price <= low * 1.03 ? "good" : price <= med ? "fair" : "above";
-  return { level, label: { good: "Good deal", fair: "Fair price", above: "Above usual" }[level], low, median: med, n: pts.length, note };
+  return { level, label: { good: "Great Deal", fair: "Fair Price", above: "Wait" }[level], low, median: med, n: pts.length, note };
 }
 
 const normUrl = (u) => { try { const x = new URL(u); return (x.origin + x.pathname).replace(/\/$/, "").toLowerCase(); } catch { return String(u).toLowerCase(); } };
@@ -408,8 +408,8 @@ function protection(it, nowMs = Date.now()) {
   if (cur == null) return null;
   const end = Date.parse(b.date) + (b.days || 14) * 864e5, left = Math.ceil((end - nowMs) / 864e5);
   const diff = Math.round((b.price - cur) * 100) / 100;
-  if (nowMs > end) return { state: "expired", left: 0, diff, until: new Date(end).toISOString(), paid: b.price };
-  return { state: diff >= Math.max(0.01, b.price * 0.02) ? "claim" : "watching", left, diff, until: new Date(end).toISOString(), paid: b.price };
+  if (nowMs > end) return { state: "expired", left: 0, diff, pct: Math.round((diff / b.price) * 1000) / 10, until: new Date(end).toISOString(), paid: b.price };
+  return { state: diff >= Math.max(0.01, b.price * 0.02) ? "claim" : "watching", left, diff, pct: Math.round((diff / b.price) * 1000) / 10, until: new Date(end).toISOString(), paid: b.price };
 }
 
 // ---- History from other trackers (read-only, only on request, public pages that robots.txt allows) ----

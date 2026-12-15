@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DropWatch</title>
-<meta name="description" content="Track a product, see its price history across Australian stores, and get a clear buy-or-wait verdict. No sign-in: your list stays in your browser.">
+<meta name="description" content="Never overpay, or miss a post-purchase price drop. Compare stores, check a discount against real price history, and track refunds after you buy. No account: your list stays in your browser.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%231a1a18%27/%3E%3Cpath d=%27M8 11l5 6 4-4 7 8%27 stroke=%27%23fff%27 stroke-width=%273%27 fill=%27none%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <style>
 :root{--bg:#f6f5f1;--surface:#fff;--surface2:#f1f0ea;--border:#e4e2d9;--border2:#cfcdc2;--text:#1a1a18;--text2:#5f5e58;--text3:#8d8b82;--green:#3b6d11;--green-bg:#eaf3de;--red:#a32d2d}
@@ -31,7 +31,29 @@ select{background:var(--surface2);border:1px solid var(--border2);border-radius:
 .empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--text2)}
 
 .hero{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;margin-bottom:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.hero h1{font-size:18px;font-weight:600;flex:1 1 100%}
+.hero h1{font-size:26px;line-height:1.2;letter-spacing:-.4px;font-weight:600;flex:1 1 100%}
+.hero .sub{flex:1 1 100%;color:var(--text2);font-size:15px;margin-top:-2px}
+.trust{flex:1 1 100%;font-size:12px;font-weight:600;color:var(--green)}
+.pv{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:16px;margin-bottom:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:center}
+.pv[hidden]{display:none}
+.pv svg{width:100%;height:96px;display:block;background:var(--surface2);border-radius:10px}
+@media(max-width:640px){.pv{grid-template-columns:1fr}.hero h1{font-size:22px}}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:20px}
+.badge.great{background:var(--green-bg);color:var(--green)}
+.badge.fair{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.badge.wait{background:#fdf0dc;color:#9a5b00}
+.badge.gather{background:var(--surface2);color:var(--text2);border:1px dashed var(--border2)}
+@media(prefers-color-scheme:dark){.badge.wait{background:#3a2e17;color:#f0b95a}}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.pills button{border:1px solid var(--border2);background:transparent;border-radius:20px;padding:6px 14px;cursor:pointer;color:var(--text)}
+.pills button.on{background:var(--text);color:var(--bg)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+.tools .muted{flex:1 1 320px}
+.cmp .stat{min-width:0}.cmp b{overflow-wrap:anywhere}
+.stats.two{grid-template-columns:repeat(2,1fr)}
+.hint{font-size:12px;margin-top:6px;color:var(--text2)}.hint.bad{color:var(--red)}
+details#bmbox>summary{font-size:15px;font-weight:600;color:var(--text)}
+
 .hero input{flex:1 1 280px}
 input[type=text],input[type=password]{background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:10px 12px;width:100%}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
@@ -69,7 +91,7 @@ details.d summary{cursor:pointer;color:var(--text2);font-size:12px;margin-top:6p
 .logo{margin-right:auto}
 .grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
 select{max-width:100%}
-@media(pointer:coarse),(max-width:640px){.btn,select,input[type=text]{min-height:44px}.btn.small{min-height:44px;padding:8px 12px}.tabs button{min-height:36px;padding:6px 12px}}
+@media(pointer:coarse),(max-width:640px){.btn,select,input[type=text]{min-height:44px}.pills button{min-height:44px}.btn.small{min-height:44px;padding:8px 12px}.tabs button{min-height:36px;padding:6px 12px}}
 .wrap{padding:16px}
 .empty{padding:28px 0!important}
 .banner{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:8px 12px;font-size:12px;color:var(--text2);margin-bottom:12px}
@@ -96,41 +118,54 @@ select{max-width:100%}
   <a class="btn ghost small" href="https://github.com/smtakbar/dropwatch" target="_blank" rel="noopener">Source</a>
 </div>
 <div class="wrap">
-  <div class="hero"><h1>Track any product. Paste a link or type its name, and we watch the price across stores and tell you when to buy.</h1>
-    <input type="text" id="quick" aria-label="Product name or link" placeholder="Product name or link, e.g. Marvis Sweet &amp; Sour Rhubarb Toothpaste 75 ml"><button class="btn" id="quickGo">Track this product</button>
-    <div class="muted" style="flex:1 1 100%">Private by design: no sign-in. Your list is saved only in this browser, and prices refresh whenever this page is open.</div></div>
+  <div class="hero"><h1>Never overpay, or miss a post-purchase price drop.</h1>
+    <p class="sub">Compare prices across stores, check a discount against real price history, and get alerted if an item drops after you buy it.</p>
+    <input type="text" id="quick" aria-label="Product URL or name" placeholder="Paste a store link or type a product name"><button class="btn" id="quickGo">+ Track a price</button>
+    <div class="trust">No account. No analytics. Your list is stored in your browser.</div></div>
+  <aside class="pv" id="pv" aria-label="Example of a DropWatch card">
+    <div><div class="muted">Example with illustrative numbers, not a real product</div><div class="name" style="margin:2px 0 8px">Wireless headphones (example)</div>
+    <svg viewBox="0 0 300 100" preserveAspectRatio="none" role="img" aria-label="Example price chart: the price drifts around 340 then drops to 279"><polyline points="6,30 40,28 75,34 110,26 145,32 180,29 215,33 250,31 262,70 294,74" fill="none" stroke="#185fa5" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="294" cy="74" r="3.5" fill="#3b6d11"/></svg></div>
+    <div><span class="badge great">Buy now: 18% below 60-day average</span>
+    <div style="margin:8px 0 2px"><span class="price">$279</span> <span class="muted">usually $340</span></div>
+    <div class="rule"><b>11 days left</b> in a 30-day return window. If the price drops again, DropWatch shows how much you can claim back.</div></div>
+  </aside>
   <div class="muted" id="regionline" style="margin:-4px 0 12px"></div>
+  <div class="tools" id="tools" role="group" aria-label="Backup / Restore list"><span class="muted">Prices update automatically whenever you visit DropWatch, or log a live price anytime with one click (<a class="link" href="#bmbox" onclick="document.getElementById('bmbox').open=true">bookmark button</a>). Alerts show while DropWatch is open.</span>
+    <button class="btn ghost small" id="bkJson">Backup list (JSON)</button><button class="btn ghost small" id="bkCsv">Export CSV</button><button class="btn ghost small" id="bkRestore">Restore list</button></div>
   <div class="row" style="margin-bottom:14px"><span class="muted" id="meta"></span><button class="btn ghost small" id="showall" style="display:none"></button></div>
   <div id="pend" style="margin-bottom:12px"></div>
   <div id="game"></div>
   <div class="grid" id="grid"></div>
   <section class="pub" aria-labelledby="pubh" style="margin-top:24px">
-    <h2 id="pubh" style="font-size:16px;margin-bottom:4px">Sample products</h2>
-    <p class="muted" style="margin-bottom:10px">A fixed set of products we check every 6 hours and publish as open data. Add any to your list to try the page. Charts and the deal rule fill in as readings accumulate. <a class="link" href="https://github.com/smtakbar/dropwatch/blob/main/data/prices.csv" target="_blank" rel="noopener">Open the data</a></p>
-    <details class="d" id="bmbox" style="margin-top:12px"><summary>A store blocks DropWatch? Add it from your own browser</summary>
-      <p class="muted" style="margin:8px 0">Some stores show automated visitors a bot check, so DropWatch cannot read them. Your own browser is allowed in. Drag the button below to your bookmarks bar (desktop). On a store product page, click it: it reads the price already shown on that page and sends it to your DropWatch list. Click it again later to record a new price. Nothing is sent to any server; it opens this page with the price in the address.</p>
+    <h2 id="pubh" style="font-size:16px;margin-bottom:4px">Try it with live tracked items</h2>
+    <p class="muted" style="margin-bottom:10px">Add any item below to see how DropWatch tracks price history and flags genuine drops against the 30-day low and median. These are real readings from a public log, checked every 6 hours. <a class="link" href="https://github.com/smtakbar/dropwatch/blob/main/data/prices.csv" target="_blank" rel="noopener">Open the data</a></p>
+    <details class="d" id="bmbox" open style="margin-top:12px"><summary>Log prices from any store in one click</summary>
+      <p class="muted" style="margin:8px 0">Shopping on a site with strict bot checks or member-only pricing? Drag <b>+ DropWatch price</b> to your bookmarks bar and click it on any product page to save the price that page shows. It runs only when you click it, in your own browser, and sends nothing to a server.</p>
       <a class="btn small" id="bmlink" href="javascript:(function(){try{var d={u:location.href,n:document.title,p:null,c:null,i:null};function w(x){if(!x)return;if(Array.isArray(x))return x.forEach(w);if(typeof x!==&quot;object&quot;)return;var t=[].concat(x[&quot;@type&quot;]||[]).join();if(/Product/.test(t)){d.n=x.name||d.n;var im=[].concat(x.image||[])[0];d.i=(im&amp;&amp;im.url)||im||d.i;var o=[].concat(x.offers||[])[0];if(o&amp;&amp;!d.p){var p=o.price||o.lowPrice||(o.priceSpecification&amp;&amp;o.priceSpecification.price);if(p){d.p=parseFloat(String(p).replace(/[^0-9.]/g,&quot;&quot;));d.c=o.priceCurrency||d.c}}}if(x[&quot;@graph&quot;])w(x[&quot;@graph&quot;])}var s=document.querySelectorAll('script[type=&quot;application/ld+json&quot;]');for(var k=0;k<s.length;k++){try{w(JSON.parse(s[k].textContent))}catch(e){}}if(!d.p){var m=document.querySelector('meta[property=&quot;product:price:amount&quot;],meta[property=&quot;og:price:amount&quot;],[itemprop=price]');if(m){d.p=parseFloat(String(m.content||m.textContent).replace(/[^0-9.]/g,&quot;&quot;));var c=document.querySelector('meta[property=&quot;product:price:currency&quot;],meta[property=&quot;og:price:currency&quot;],[itemprop=priceCurrency]');d.c=c&amp;&amp;(c.content||c.textContent)}}if(!d.p||!(d.p>0)){alert(&quot;DropWatch could not find a price on this page. Use Save price on the card instead.&quot;);return}window.open(&quot;https://smtakbar.github.io/dropwatch/#add=&quot;+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(d))))),&quot;_blank&quot;)}catch(e){alert(&quot;DropWatch: &quot;+e.message)}})()" onclick="event.preventDefault();toast('Drag this button to your bookmarks bar instead of clicking it.')">+ DropWatch price</a>
-    </details>
+      <p class="muted" style="margin-top:8px">On a phone you cannot drag it. Paste the product link into the box above, or type the price on the card. To try it by hand, <button class="btn ghost small" id="bmcopy">copy the bookmark code</button> and paste it as the address of a new bookmark (works in some mobile browsers only).</p></details>
     <div class="grid" id="pubgrid"><div class="muted">Loading sample products…</div></div>
   </section>
   <div class="foot"><a class="link" href="https://github.com/smtakbar/dropwatch" target="_blank" rel="noopener">Source code</a><a class="link" href="https://github.com/smtakbar/dropwatch/blob/main/PRD.md" target="_blank" rel="noopener">Product requirements</a><a class="link" href="https://github.com/smtakbar/dropwatch/blob/main/VALIDATION.md" target="_blank" rel="noopener">Test report</a><a class="link" id="fb" href="https://github.com/smtakbar/dropwatch/issues/new?title=Feedback" target="_blank" rel="noopener">Give feedback</a></div>
 </div>
 <div class="modal" id="modal"><div class="box">
-  <h2>Track a product</h2>
-  <label for="m-url">Product name or link</label><input type="text" id="m-url" placeholder="Marvis Sweet &amp; Sour Rhubarb Toothpaste 75 ml">
-  <div id="m-namebox" style="display:none"><label for="m-name">Product name (optional, helps find it at other stores)</label><input type="text" id="m-name" placeholder="Leave blank to use the page title"></div>
+  <h2>Track a price</h2>
+  <label for="m-url">Product URL or name</label><input type="text" id="m-url" placeholder='https://store.com/item... or "Sony WH-1000XM5"'>
+  <div class="hint" id="m-hint" role="status"></div>
+  <div id="m-namebox" style="display:none"><label for="m-name">Compare across other stores (optional)</label><input type="text" id="m-name" placeholder="Exact product title, e.g. Sony WH-1000XM5 Wireless Headphones"><div class="hint">Confirm the exact product title so we can match prices elsewhere.</div></div>
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" data-close>Cancel</button><button class="btn" id="m-go">Start tracking</button></div>
 </div></div>
 <div class="modal" id="bm"><div class="box">
-  <h2>I bought this</h2>
-  <p class="muted" style="margin-bottom:8px">DropWatch will watch the price while your store's price-adjustment or return window is open, and tell you if it drops. Whether a store refunds the difference depends on its own policy; check it.</p>
+  <h2>Already bought it? Track price-drop refunds</h2>
+  <p class="muted" style="margin-bottom:8px">If the price drops before your window closes, we'll highlight how much you can claim back via price adjustment or return-and-rebuy.</p>
   <label for="b-price">Price you paid</label><input type="number" step="0.01" min="0" id="b-price" placeholder="e.g. 399.00">
   <label for="b-date">Purchase date</label><input type="date" id="b-date" placeholder="YYYY-MM-DD">
-  <label for="b-days">Window in days (price match or returns)</label><input type="number" min="1" max="365" id="b-days" value="14" placeholder="14">
+  <label id="b-wl">Return or price-match window</label>
+  <div class="pills" id="b-pills" role="group" aria-labelledby="b-wl"><button type="button" data-d="14">14 days</button><button type="button" data-d="30">30 days</button><button type="button" data-d="60">60 days</button><button type="button" data-d="0">Custom</button></div>
+  <input type="number" min="1" max="365" id="b-days" value="14" placeholder="Days, e.g. 21" aria-label="Custom window in days" style="display:none;margin-top:8px">
   <div class="row" style="margin-top:16px;justify-content:flex-end"><button class="btn ghost" data-bclose>Cancel</button><button class="btn" id="b-go">Start watching</button></div>
 </div></div>
 <div class="toast" id="toast" style="max-width:90vw"></div>
-<script src="engine.js?v=202611090210"></script>
+<script src="engine.js?v=202612150500"></script>
 <script>
 if(!(window.DW&&DW.dealRule&&DW.loadPublic)){document.body.insertAdjacentHTML("afterbegin","<p style='padding:16px'>DropWatch is updating. Please reload this page.</p>");throw new Error("engine out of date")}
 const COUNTRIES=[["AU","Australia","🇦🇺","AUD"],["US","United States","🇺🇸","USD"],["GB","United Kingdom","🇬🇧","GBP"],["CA","Canada","🇨🇦","CAD"],["DE","Germany","🇩🇪","EUR"],["FR","France","🇫🇷","EUR"],["JP","Japan","🇯🇵","JPY"],["IN","India","🇮🇳","INR"],["SG","Singapore","🇸🇬","SGD"],["NZ","New Zealand","🇳🇿","NZD"],["AE","UAE","🇦🇪","AED"],["BR","Brazil","🇧🇷","BRL"],["KR","South Korea","🇰🇷","KRW"]];
@@ -176,8 +211,8 @@ sel.value=region;
 let SHOWALL=false;
 function applyRegion(){
   const R0=RGN(),n=cname();
-  $("quick").placeholder="Type a product name or paste a link, e.g. "+R0.ex;
-  $("m-url").placeholder=R0.ex;
+  $("quick").placeholder="Paste a store link or type a name, e.g. "+R0.ex;
+  $("m-url").placeholder="https://store.com/item... or \""+R0.ex+"\"";
   $("regionline").innerHTML="Region: <b>"+esc(n)+"</b> ("+esc((COUNTRIES.find(c=>c[0]===region)||[])[3])+"). Searching stores in "+esc(n)+": "+esc(R0.stores)+".";
   document.documentElement.lang=(R0.loc||"en").split("-")[0];
 }
@@ -203,6 +238,8 @@ function chart(h,cur,r,from,id){
   <div class="ax"><span>${d(t[0])}</span><span>Low ${fmt(mn,cur)} · High ${fmt(mx,cur)}</span><span>${d(t.at(-1))}</span></div>${tabs(id)}</div>`;
 }
 
+const BADGE={good:["great","Great Deal"],fair:["fair","Fair Price"],above:["wait","Wait"],none:["gather","Gathering History"]};
+const badge=d=>{const b=BADGE[d.level]||BADGE.none;return`<span class="badge ${b[0]}">${b[1]}</span>`};
 const TOPEN=new Set();
 window.toggleTrk=(id,o)=>{o?TOPEN.add(id):TOPEN.delete(id)};
 window.manualPrice=id=>{const it=ITEMS.find(x=>x.id===id),el=$("mp-"+id);if(!it||!el)return;if(!DW.setManualPrice(it,el.value)){toast("Enter the price as a number.");return}save();render();toast("Saved. We will keep comparing other stores.")};
@@ -213,7 +250,7 @@ let PUB=[];
 function renderPub(){
   const el=$("pubgrid");if(!el)return;
   const n=cname(),R0=RGN(),cur=(COUNTRIES.find(c=>c[0]===region)||COUNTRIES[0])[3];
-  const h2=$("pubh");if(h2)h2.textContent=PUB.some(p=>p.country===region)?"Sample products in "+n+" (real, public price log)":"Popular in "+n;
+  
   const mine=PUB.filter(p=>p.country===region);
   const ideas=[...IDEAS,...(R0.extra||[])];
   const chips=`<div style="grid-column:1/-1"><div class="muted" style="margin-bottom:6px">${mine.length?"Or search any product in "+esc(n)+":":"No store in "+esc(n)+" lets us log prices automatically yet, so there is no public history here. Tap an idea to search "+esc(n)+" stores ("+esc(R0.stores)+") and start your own history:"}</div><div class="row" style="flex-wrap:wrap">${ideas.map(x=>`<button class="btn ghost small" data-idea="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`;
@@ -222,7 +259,7 @@ function renderPub(){
     const have=ITEMS.some(i=>DW.normKey(i.url)===p.key);
     return`<div class="card"><div class="name" title="${esc(p.name)}">${esc(p.name)}</div><div class="muted">${esc(p.store)} · ${p.history.length} reading${p.history.length===1?"":"s"}</div>
     <div style="margin:8px 0"><span class="price">${price!=null?fmt(conv(price,p.currency,cur,RATES),cur):"No price yet"}</span></div>
-    <div class="rule ${d.level==="good"?"good":""}"><b>${esc(d.label)}</b>${d.low!=null?` · 30-day low ${fmt(conv(d.low,p.currency,cur,RATES),cur)}`:""}</div>
+    <div class="rule">${badge(d)}${d.low!=null?` 30-day low ${fmt(conv(d.low,p.currency,cur,RATES),cur)}`:` ${d.n} of 3 price checks logged`}</div>
     <div class="row" style="margin-top:8px;justify-content:space-between"><a class="btn ghost small" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open</a>
     <button class="btn small" ${have?"disabled":""} onclick="addSample('${esc(p.id)}')">${have?"On your list":"Add to my list"}</button></div></div>`}).join("")+chips;
   wireIdeas(el);
@@ -233,17 +270,32 @@ function followItem(it){const c=it.country||it.storeCountry;if(c)regionTouched=t
 
 // ---- I bought this: price protection ----
 let BID=null;
+function setWin(d,custom){const std=!custom&&[14,30,60].includes(d);document.querySelectorAll("#b-pills button").forEach(b=>b.classList.toggle("on",std?+b.dataset.d===d:b.dataset.d==="0"));$("b-days").style.display=std?"none":"";$("b-days").value=d}
+document.querySelectorAll("#b-pills button").forEach(b=>{b.setAttribute("aria-pressed","false");b.onclick=()=>{const d=+b.dataset.d;if(d)setWin(d);else{setWin(+$("b-days").value||21,true);$("b-days").focus()}document.querySelectorAll("#b-pills button").forEach(x=>x.setAttribute("aria-pressed",String(x.classList.contains("on"))))}});
 window.openBought=id=>{const it=ITEMS.find(x=>x.id===id);if(!it)return;BID=id;
   $("b-price").value=it.bought?it.bought.price:(it.price!=null?it.price:"");
   $("b-date").value=(it.bought?it.bought.date:new Date().toISOString()).slice(0,10);
-  $("b-days").value=it.bought?it.bought.days:14;$("bm").classList.add("on");$("b-price").focus()};
+  setWin(it.bought?it.bought.days:14);$("bm").classList.add("on");$("b-price").focus()};
 document.querySelectorAll("[data-bclose]").forEach(b=>b.onclick=()=>$("bm").classList.remove("on"));
 $("bm").onclick=e=>{if(e.target.id==="bm")$("bm").classList.remove("on")};
 $("b-go").onclick=()=>{const it=ITEMS.find(x=>x.id===BID);if(!it)return;
   const price=parseFloat($("b-price").value),days=Math.max(1,Math.min(365,parseInt($("b-days").value,10)||14)),d=$("b-date").value;
   if(!(price>0)||!d){toast("Enter the price you paid and the purchase date.");return}
   it.bought={price,currency:it.currency||(COUNTRIES.find(c=>c[0]===region)||COUNTRIES[0])[3],date:new Date(d+"T12:00:00").toISOString(),days};it.protSeen=false;
-  $("bm").classList.remove("on");save();render();toast("Watching this price for "+days+" days.")};
+  $("bm").classList.remove("on");save();render();
+  try{if("Notification" in window&&Notification.permission==="default")Notification.requestPermission()}catch{}
+  toast("Watching this price for "+days+" days. Use Add reminder on the card to get a calendar alert for the deadline.")};
+const icsEsc=t=>String(t).replace(/\\/g,"\\\\").replace(/[;,]/g,m=>"\\"+m).replace(/\r?\n/g,"\\n");
+const icsFold=l=>{const o=[];while(l.length>73){o.push(l.slice(0,73));l=" "+l.slice(73)}o.push(l);return o.join("\r\n")};
+window.dlIcs=id=>{const it=ITEMS.find(x=>x.id===id);if(!it||!it.bought)return;
+  const end=new Date(Date.parse(it.bought.date)+(it.bought.days||14)*864e5),next=new Date(end.getTime()+864e5);
+  const ymd=d=>d.getFullYear()+String(d.getMonth()+1).padStart(2,"0")+String(d.getDate()).padStart(2,"0");
+  const nm=it.name||it.matchName||"your purchase",stamp=new Date().toISOString().replace(/[-:]|\.\d+/g,"");
+  const L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//DropWatch//EN","CALSCALE:GREGORIAN","BEGIN:VEVENT","UID:"+it.id+"-deadline@dropwatch","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+ymd(end),"DTEND;VALUE=DATE:"+ymd(next),
+    "SUMMARY:"+icsEsc("Last day to claim a price drop: "+nm),
+    "DESCRIPTION:"+icsEsc("You paid "+DW.fmt(it.bought.price,it.bought.currency||it.currency)+(it.retailer?" at "+it.retailer:"")+". Check the price once more and ask the store for a price adjustment, or return and rebuy, before this window closes."+(it.url?" "+it.url:"")),
+    "BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsEsc("Price-drop window closes in 2 days: "+nm),"TRIGGER:-P2D","END:VALARM","END:VEVENT","END:VCALENDAR"].map(icsFold);
+  dl("dropwatch-reminder.ics","text/calendar",L.join("\r\n")+"\r\n");toast("Reminder file saved. Open it to add the deadline to your calendar.")};
 // ---- Import from the bookmarklet (#add=...). Untrusted input: validated, never rendered as HTML. ----
 function importHash(){
   let m=location.hash.match(/^#add=(.+)$/);if(!m)return;
@@ -252,12 +304,12 @@ function importHash(){
   const price=Number(d&&d.p),url=String((d&&d.u)||"");
   if(!(price>0&&price<1e8)||!/^https:\/\//i.test(url)){toast("That import link had no usable price or address.");return}
   const name=String(d.n||"").replace(/[<>]/g,"").slice(0,120),cur=/^[A-Z]{3}$/.test(String(d.c||"").toUpperCase())?String(d.c).toUpperCase():null;
-  let it=ITEMS.find(x=>x.url&&DW.normKey(x.url)===DW.normKey(url));
-  if(!it){it=DW.makeItem(url,name,region);if(!it){toast("Could not add that page.");return}ITEMS.unshift(it)}
+  let made=false,it=ITEMS.find(x=>x.url&&DW.normKey(x.url)===DW.normKey(url));
+  if(!it){it=DW.makeItem(url,name,region);if(!it){toast("Could not add that page.");return}ITEMS.unshift(it);made=true}
   if(cur)it.currency=cur;
   if(/^https:\/\//i.test(String(d.i||"")))it.image=String(d.i);
   DW.setManualPrice(it,price);it.manualSource="browser";it.checkedAt=new Date().toISOString();
-  followItem(it);save();render();toast("Saved "+(name||"the product")+" from your browser.");
+  followItem(it);save();render();toast(made?"Added "+(name||"the product")+" at "+DW.fmt(price,it.currency)+" from your browser.":"Updated "+(it.name||name||"the product")+": now "+DW.fmt(price,it.currency)+". It was already on your list, so nothing was duplicated.");
 }
 
 let PEND=null,ptimer=null;
@@ -305,6 +357,7 @@ function renderPending(){
 function render(){
   try{renderPub()}catch{}
   const ALL=ITEMS,LIST=SHOWALL?ALL:ALL.filter(i=>(i.country||i.storeCountry)===region),other=ALL.length-ALL.filter(i=>(i.country||i.storeCountry)===region).length,reg=COUNTRIES.find(c=>c[0]===region)||COUNTRIES[0],cur=reg[3],r=RATES;
+  {const pv=$("pv");if(pv)pv.hidden=ITEMS.length>0}
   const hits=LIST.filter(i=>i.price!=null&&i.targetPrice!=null&&i.price<=conv(i.targetPrice,i.targetCurrency||i.currency,i.currency,r)).length;
   document.getElementById("meta").textContent=LIST.length?`${LIST.length} on your list${SHOWALL?" (all regions)":" in "+cname()} · saved in this browser only`:"";
   const sa=$("showall");if(other>0||SHOWALL){sa.style.display="";sa.textContent=SHOWALL?"Only show "+cname():"Show "+other+" tracked in other regions";sa.onclick=()=>{SHOWALL=!SHOWALL;render()}}else sa.style.display="none";
@@ -330,15 +383,16 @@ function render(){
         ${hit?'<span class="pill">Target hit</span>':""}
       </div>
       <div style="margin:10px 0 6px">${local!=null?`<span class="price">${fmt(local,cur)}</span>${i.inStock===false?' <span class="oos">Out of stock</span>':""}${foreign?` <span class="muted">(${fmt(i.price,i.currency)} at store)</span>`:""}`:'<span class="muted">Finding the price…</span>'}</div>
+      ${(()=>{if(i.price==null)return"";const hv=(i.history||[]).map(h=>h[1]).filter(x=>x>0),lowv=hv.length?Math.min(...hv,i.price):i.price,ch=offers[0];return`<div class="stats cmp"><div class="stat"><span class="muted">Now</span><b>${L(i.price)}</b></div><div class="stat"><span class="muted">Lowest recorded</span><b>${L(lowv)}</b></div><div class="stat"><span class="muted">Cheapest store</span><b>${ch&&ch.url?`<a class="link" href="${esc(ch.url)}" target="_blank" rel="noopener noreferrer">${esc(ch.store)} ${fmt(ch.v,cur)}</a>`:"–"}</b></div></div>`})()}
       ${i.advice?`<div class="advice ${esc(i.advice.action)}"><b>${esc(i.advice.headline)}</b><span>${esc(i.advice.reason)}</span></div>
       <div class="best"><span>Cheapest found: <b>${esc(i.advice.best.store)}</b> ${fmt(conv(i.advice.best.price,i.advice.best.currency||i.currency,cur,r),cur)}${i.advice.best.own?" (your link)":""}</span><a class="btn small" href="${esc(i.advice.best.url)}" target="_blank" rel="noopener noreferrer">Go to store</a></div>`:""}
       ${(()=>{const pr=DW.protection(i);if(!pr)return"";const dt=new Date(pr.until).toLocaleDateString(RGN().loc||"en-AU",{day:"numeric",month:"short"});
-        if(pr.state==="claim")return`<div class="advice buy"><b>Price protection: it dropped ${fmt(conv(pr.diff,i.currency,cur,r),cur)} since you paid ${fmt(conv(pr.paid,i.currency,cur,r),cur)}</b><span>Ask ${esc(i.retailer||"the store")} for a price adjustment or refund before ${dt} (${pr.left} day${pr.left===1?"":"s"} left). Whether they pay depends on their own policy.</span></div>`;
+        if(pr.state==="claim")return`<div class="advice buy"><b>Price protection: it dropped ${fmt(conv(pr.diff,i.currency,cur,r),cur)} (${pr.pct}%) since you paid ${fmt(conv(pr.paid,i.currency,cur,r),cur)}</b><span>Ask ${esc(i.retailer||"the store")} for a price adjustment, or return and rebuy at the lower price, before ${dt} (${pr.left} day${pr.left===1?"":"s"} left). Whether they pay depends on their own policy.</span></div>`;
         if(pr.state==="watching")return`<div class="rule"><b>Price protection on</b> · you paid ${fmt(conv(pr.paid,i.currency,cur,r),cur)}; watching until ${dt} (${pr.left} day${pr.left===1?"":"s"} left). No drop so far.</div>`;
         return`<div class="rule"><b>Price protection ended</b> on ${dt}. ${pr.diff>0?"It had dropped "+fmt(conv(pr.diff,i.currency,cur,r),cur)+" by the last check.":"No drop was seen."}</div>`})()}
-      ${(()=>{const d=DW.dealRule(i.history,i.price);return`<div class="rule ${d.level==="good"?"good":""}"><b>Deal check: ${esc(d.label)}</b>${d.low!=null?` · now ${fmt(conv(i.price,i.currency,cur,r),cur)} vs 30-day low ${L(d.low)}, median ${L(d.median)} (${d.n} readings)`:` (${d.n} of 3 readings)`}<small>${esc(d.note)}</small></div>`})()}
+      ${(()=>{const d=DW.dealRule(i.history,i.price);return`<div class="rule">${badge(d)}${d.low!=null?` now ${fmt(conv(i.price,i.currency,cur,r),cur)} vs 30-day low ${L(d.low)}, median ${L(d.median)} (${d.n} checks)`:(d.n>=3?" Waiting for a current price.":` ${d.n} of 3 price checks logged. ${3-d.n} more within 30 days to judge this price; each visit adds one.`)}<small>${esc(d.note)}</small></div>`})()}
       ${ins?`${i.advice?"":`<div class="verdict ${good?"good":""}">${esc(ins.verdict)}</div>`}
-      <div class="stats"><div class="stat"><span class="muted">Lowest seen</span><b>${L(ins.lowest)}</b></div><div class="stat"><span class="muted">Average</span><b>${L(ins.avg)}</b></div><div class="stat"><span class="muted">Likely low (${esc(ins.bestMonth)})</span><b>${L(ins.predictedLow)}</b></div></div>
+      <div class="stats two"><div class="stat"><span class="muted">Average</span><b>${L(ins.avg)}</b></div><div class="stat"><span class="muted">Likely low (${esc(ins.bestMonth)})</span><b>${L(ins.predictedLow)}</b></div></div>
       <div class="muted">${ins.basis==="observed"?"Estimate based on this product's own price history.":"Estimate based on usual sale seasons. It gets more accurate as we collect prices."}</div>`:""}
       ${chart(i.history,cur,r,i.currency,i.id)}
       ${tbl}
@@ -356,19 +410,33 @@ function render(){
       ${i.busy?`<div class="muted">Refreshing…</div>`:""}
       <div class="row" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);justify-content:space-between">
         <span class="muted">${i.targetPrice!=null?`Target: <b style="color:var(--text)">${fmt(conv(i.targetPrice,i.targetCurrency||cur,cur,r),cur)}</b>`:"We notify you here when the price drops"}</span>
-        <span class="row"><button class="btn ghost small" onclick="openBought('${esc(i.id)}')">${i.bought?"Edit purchase":"I bought this"}</button>${i.url?`<a class="btn ghost small" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Open</a>`:""}
+        <span class="row"><button class="btn ghost small" onclick="openBought('${esc(i.id)}')">${i.bought?"Edit purchase":"I bought this"}</button>${i.bought&&Date.now()<Date.parse(i.bought.date)+(i.bought.days||14)*864e5?`<button class="btn ghost small" onclick="dlIcs('${esc(i.id)}')">Add reminder</button>`:""}${i.url?`<a class="btn ghost small" href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">Open</a>`:""}
         <button class="btn ghost small" onclick="removeItem('${esc(i.id)}')">Remove</button></span>
       </div></div>`}).join("");
 }
 
 const isLink=v=>/^https?:\/\//i.test(v)||(/^[^\s]+\.[a-z]{2,}(\/|$)/i.test(v)&&!/\s/.test(v));
-function openModal(v){$("modal").classList.add("on");$("m-url").value=v||"";$("m-namebox").style.display=isLink(v||"")?"block":"none";$("m-url").focus()}
+function classify(v){v=(v||"").trim();
+  if(!v)return{kind:"bad",msg:"Paste a store link or type a product name."};
+  const sc=v.match(/^([a-z][a-z0-9+.-]*):/i);
+  if(sc&&/^(javascript|data|vbscript|file|ftp|blob)$/i.test(sc[1]))return{kind:"bad",msg:"Only web links (http or https) can be tracked."};
+  if(/^https?:\/\//i.test(v)){let u;try{u=new URL(v)}catch{return{kind:"bad",msg:"That link looks incomplete. Paste the full address from your browser."}}
+    if(!/\./.test(u.hostname)||u.hostname.length<4)return{kind:"bad",msg:"That link has no store address. Paste the full address from your browser."};return{kind:"url"}}
+  if(isLink(v))return{kind:"url"};
+  if(v.length<3||!/[\p{L}\p{N}]/u.test(v))return{kind:"bad",msg:"Type at least 3 characters of the product name."};
+  if(v.length>200)return{kind:"bad",msg:"That is too long for a product name. Shorten it to the brand, model and size."};
+  return{kind:"name"}}
+function hint(c,soft){const h=$("m-hint");if(!h)return;
+  if(c.kind==="url"){h.className="hint";h.textContent="Link detected. We read the price from this page and look for the same product at other stores."}
+  else if(c.kind==="name"){h.className="hint";h.textContent="Name detected. We search stores in "+cname()+" for it."}
+  else{h.className="hint"+(soft?"":" bad");h.textContent=soft?"":c.msg}}
+function openModal(v){$("modal").classList.add("on");$("m-url").value=v||"";const c=classify(v||"");$("m-namebox").style.display=c.kind==="url"?"block":"none";hint(c,true);$("m-url").focus()}
 function closeModal(){$("modal").classList.remove("on")}
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModal);
 $("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-$("quickGo").onclick=()=>{const v=$("quick").value.trim();if(v)openModal(v)};
+$("quickGo").onclick=()=>openModal($("quick").value.trim());
 $("quick").onkeydown=e=>{if(e.key==="Enter")$("quickGo").click()};
-$("m-url").oninput=()=>{$("m-namebox").style.display=isLink($("m-url").value.trim())?"block":"none"};
+$("m-url").oninput=()=>{const c=classify($("m-url").value);$("m-namebox").style.display=c.kind==="url"?"block":"none";hint(c,true)};
 
 function notify(it){
   try{if("Notification" in window&&Notification.permission==="granted")new Notification("Price drop: "+(it.name||it.matchName||"your product"),{body:DW.fmt(it.price,it.currency)+(it.retailer?" at "+it.retailer:"")})}catch{}
@@ -381,7 +449,7 @@ async function refresh(it,offers){
   it.busy=false;save();render();
 }
 $("m-go").onclick=async()=>{
-  const v=$("m-url").value.trim();if(!v)return;
+  const v=$("m-url").value.trim();const cl=classify(v);if(cl.kind==="bad"){hint(cl,false);$("m-url").focus();return}
   if(/^(github_pat_|ghp_|gho_|ghs_|sk-)/i.test(v)){toast("That looks like a secret key, not a product.");return}
   if(/^(https?:\/\/)?(share\.google|g\.co|goo\.gl|share\.app\.goo\.gl)\//i.test(v)){toast("That is a Google share link, which only redirects. Open it, then paste the store page address, or type the product name.");return}
   const it=DW.makeItem(v,$("m-name").value,region);
@@ -393,9 +461,53 @@ $("m-go").onclick=async()=>{
   render();
   await refresh(it,true);
   PEND=null;clearInterval(ptimer);renderPending();
-  if(it.price==null)toast(it.error||"Added, but no price yet.");
+  if(it.price==null)toast(it.blocked?"Added, but this store blocks automated reads. Type the price on the card, or use the bookmark button below.":(it.error||"Added, but no price yet."));
 };
 window.removeItem=id=>{if(!confirm("Stop tracking this product?"))return;ITEMS=ITEMS.filter(i=>i.id!==id);save();render()};
+
+// ---- Backup / restore (files stay on your device; restore treats the file as untrusted input) ----
+const dl=(name,type,text)=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)};
+const today=()=>new Date().toISOString().slice(0,10);
+$("bkJson").onclick=()=>{if(!ITEMS.length){toast("Your list is empty, so there is nothing to back up yet.");return}
+  dl("dropwatch-backup-"+today()+".json","application/json",JSON.stringify({app:"dropwatch",version:1,exportedAt:new Date().toISOString(),items:ITEMS.map(({busy,trkBusy,...x})=>x)},null,1));
+  toast("Backup saved. Restore list reads it in any browser.")};
+const csvCell=v=>{let t=String(v??"");if(/^[=+\-@\t\r]/.test(t))t="'"+t;return/[",\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
+$("bkCsv").onclick=()=>{if(!ITEMS.length){toast("Your list is empty, so there is nothing to export yet.");return}
+  const head=["name","store","country","currency","price","lowest_recorded","url","paid","purchase_date","window_days","last_checked"];
+  const rows=ITEMS.map(i=>{const hv=(i.history||[]).map(h=>h[1]).filter(x=>x>0),lo=hv.length?Math.min(...hv):"",b=i.bought||{};
+    return[i.name||i.matchName||"",i.retailer||"",i.country||i.storeCountry||"",i.currency||"",i.price??"",lo,i.url||"",b.price??"",b.date?b.date.slice(0,10):"",b.days??"",i.checkedAt||""].map(csvCell).join(",")});
+  dl("dropwatch-list-"+today()+".csv","text/csv",[head.join(","),...rows].join("\r\n")+"\r\n");toast("CSV saved. It opens in Excel or Sheets. To restore a list, use the JSON backup.")};
+$("bkRestore").onclick=()=>{const f=document.createElement("input");f.type="file";f.accept=".json,application/json";
+  f.onchange=async()=>{const file=f.files&&f.files[0];if(!file)return;if(file.size>5e6){toast("That file is too large to be a DropWatch backup.");return}
+    let d;try{d=JSON.parse(await file.text())}catch{toast("That file is not a DropWatch JSON backup. CSV files cannot be restored; use the JSON backup.");return}
+    restoreList(d)};f.click()};
+function restoreList(d){
+  const arr=Array.isArray(d)?d:(d&&d.app==="dropwatch"&&Array.isArray(d.items)?d.items:null);
+  if(!arr){toast("That file is not a DropWatch backup.");return}
+  const num=n=>typeof n==="number"&&isFinite(n)&&n>=0&&n<1e8,web=u=>typeof u==="string"&&u.length<2000&&/^https?:\/\//i.test(u),str=(t,n)=>typeof t==="string"?t.replace(/[<>]/g,"").slice(0,n):"",cc=c=>typeof c==="string"&&/^[A-Z]{3}$/.test(c)?c:null,ct=c=>COUNTRIES.some(x=>x[0]===c)?c:null;
+  let added=0,skipped=0,bad=0;const fresh=[];
+  for(const x of arr.slice(0,200)){
+    if(!x||typeof x!=="object"){bad++;continue}
+    const url=web(x.url)?x.url:"",name=str(x.name||x.matchName,200);
+    if(!url&&!name){bad++;continue}
+    const dup=a=>a.some(i=>url?(i.url&&DW.normKey(i.url)===DW.normKey(url)):(!i.url&&(i.name||i.matchName||"").toLowerCase()===name.toLowerCase()));
+    if(dup(ITEMS)||dup(fresh)){skipped++;continue}
+    const it=DW.makeItem(url||name,name,ct(x.country)||region);if(!it){bad++;continue}
+    if(num(x.price))it.price=x.price;
+    if(cc(x.currency))it.currency=x.currency;
+    if(ct(x.country))it.country=x.country;if(ct(x.storeCountry))it.storeCountry=x.storeCountry;
+    if(x.retailer)it.retailer=str(x.retailer,80);
+    if(web(x.image)&&/^https:/i.test(x.image))it.image=x.image;
+    if(Array.isArray(x.history))it.history=x.history.filter(h=>Array.isArray(h)&&typeof h[0]==="string"&&!isNaN(Date.parse(h[0]))&&num(h[1])).slice(-300).map(h=>[h[0],h[1]]);
+    if(num(x.targetPrice)){it.targetPrice=x.targetPrice;it.targetCurrency=cc(x.targetCurrency)||it.currency}
+    const b=x.bought;if(b&&num(b.price)&&b.price>0&&typeof b.date==="string"&&!isNaN(Date.parse(b.date))){it.bought={price:b.price,currency:cc(b.currency)||it.currency||null,date:b.date,days:Math.max(1,Math.min(365,parseInt(b.days,10)||14))}}
+    if(x.manual===true){it.manual=true;if(x.manualSource==="browser")it.manualSource="browser"}
+    if(Array.isArray(x.offers))it.offers=x.offers.filter(o=>o&&web(o.url)&&num(o.price)).slice(0,20).map(o=>({store:str(o.store,80),url:o.url,price:o.price,currency:cc(o.currency)||it.currency,match:o.match==="gtin"||o.match==="mpn"?o.match:undefined}));
+    it.checkedAt=null;fresh.push(it);added++}
+  if(!added){toast(skipped?"Nothing new: all "+skipped+" items are already on your list.":"No usable items found in that file.");return}
+  ITEMS.unshift(...fresh);save();render();sweep();
+  toast("Restored "+added+" item"+(added===1?"":"s")+(skipped?", skipped "+skipped+" already on your list":"")+(bad?", ignored "+bad+" unreadable":"")+". Prices refresh now.")}
+$("bmcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("bmlink").getAttribute("href"));toast("Bookmark code copied. Paste it as the address of a new bookmark.")}catch{toast("Could not copy. On a desktop browser, drag the button to your bookmarks bar.")}};
 
 // ---- Refresh whatever is stale while the page is open ----
 async function sweep(){

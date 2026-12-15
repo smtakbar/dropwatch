@@ -39,3 +39,6 @@ Priority: P0 must do before the application link is shared; P1 next; P2 only wit
 | 15 | Third-party history import | Partly done | pricehistory.app (India) read automatically; others are links. Buyhatke and CamelCamelCamel cannot be read legitimately |
 | 16 | Replace public relays with an owned endpoint | To do | Only r.jina.ai worked reliably in the last diagnostic; corsproxy.io now needs an API key |
 | 17 | Fix layout shift (CLS 0.37 mobile) | To do | Cause not found yet |
+18. Email or web-push alerts while the page is closed. Needs a small owned endpoint and stored subscriptions, so it must be opt-in and labelled as the one place DropWatch holds data.
+19. CSV import (backup restore is JSON only).
+20. 90-day average in the deal rule (the rule uses the 30-day low and median only).

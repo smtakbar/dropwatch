@@ -32,7 +32,7 @@ GitHub Actions
 Key files: `docs/engine.js` (parsing, rule, advice), `scripts/log-prices.mjs` (logger), `analysis/monte-carlo.mjs`, `tests/e2e.mjs`.
 
 ## How the verdict works
-- **Deal check (rule):** Good deal if today's price is within 3% of the 30-day low; Fair if at or below the 30-day median; otherwise Above usual. It needs 3 or more readings. It is a rule, not a forecast.
+- **Deal check (rule):** Great Deal if today's price is within 3% of the 30-day low; Fair Price if at or below the 30-day median; Wait if it is above the median. With fewer than 3 price checks in 30 days the badge says Gathering History and shows how many checks are logged. It is a rule, not a forecast.
 - **Buy or wait advice:** combines the deal rule, whether another trusted store is at least 5% cheaper, whether a usual sale month (November, December and January, July) is within two months, and stock status. Until about 60 days of history exist, the "likely low" figure is a seasonal estimate and is labelled as one.
 
 ## Regions
@@ -43,6 +43,12 @@ The region selector (13 countries) changes the whole page: currency and number f
 
 ## Stores that block automated reads
 Some stores (for example Chemist Warehouse, tested 9 Nov 2026) show every automated request a Cloudflare bot check, including requests through the public relays. DropWatch detects that page, says so on the card, does not try to get around it, compares the same product at other stores, and lets you type the price you see. A pasted Google share link (share.google) only redirects, so the page asks for the store address or the product name instead.
+
+### Backup and restore
+"Backup list (JSON)" downloads your whole list, including purchases, so you can move it to another browser. "Restore list" reads that file back. The file is treated as untrusted: only known fields are kept, links must be http or https, duplicates are skipped, and prices are re-read after a restore. "Export CSV" is for spreadsheets only; it cannot be restored. Nothing is uploaded anywhere.
+
+### Refund tracker
+"I bought this" asks for the price paid, the purchase date and the window (14, 30, 60 days or custom). The card shows days left and, if the price falls, the amount and percentage below what you paid. "Add reminder" downloads a calendar file (.ics) with the deadline and an alert two days before. Alerts and browser notifications only fire while DropWatch is open. Each store sets its own price-adjustment policy, so check before you claim.
 
 ### Add from your own browser
 Under "A store blocks DropWatch?" there is a bookmark button. Drag it to your bookmarks bar, open a product page on the blocked store, and click it. It reads the price already shown on that page (from the page's product data) and opens DropWatch with that price. Your own browser is allowed in, so this does not get around any bot check. It runs only when you click it, sends nothing to a server, and the import link is validated before use. It works only where the page publishes its price in machine-readable product data; I have not been able to confirm that for Chemist Warehouse, because I cannot load its pages. Desktop only.
