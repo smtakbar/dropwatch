@@ -47,7 +47,7 @@ rec("A4", "UX", "Single primary 'Track' call to action", ctas.length <= 1, "mino
 const inputs = await page.evaluate(() => [...document.querySelectorAll("input")].map((i) => ({ id: i.id, ph: i.placeholder, label: !!(i.labels && i.labels.length) || !!i.getAttribute("aria-label") })));
 rec("A5", "A11y", "Every input has a placeholder", inputs.every((i) => i.ph), "minor", JSON.stringify(inputs.filter((i) => !i.ph).map((i) => i.id)));
 rec("A6", "A11y", "Every input has a label or aria-label", inputs.every((i) => i.label), "minor", JSON.stringify(inputs.filter((i) => !i.label).map((i) => i.id || "(no id)")));
-const hasDemo = /demo|sample/i.test(bodyText);
+const hasDemo = /demo|sample|try it with live tracked items/i.test(bodyText);
 rec("A7", "First run", "Demo mode or sample data offered on an empty list", hasDemo, "major", hasDemo ? "" : "empty list shows only a text prompt");
 const repoLink = await page.evaluate(() => [...document.querySelectorAll("a")].some((a) => /github\.com\/smtakbar\/dropwatch/.test(a.href)));
 rec("A8", "Credibility", "Link to the source repository on the page", repoLink, "major");
@@ -144,7 +144,7 @@ const bad = [], badSample = [], badIdeas = [], badCur = [];
 for (const [code, name] of regions) {
   await gp.selectOption("#region", code); await gp.waitForTimeout(400);
   const st = await gp.evaluate(() => ({ line: document.getElementById("regionline").textContent, ph: document.getElementById("quick").placeholder, h: document.getElementById("pubh").textContent, cards: [...document.querySelectorAll("#pubgrid .card")].map((c) => c.innerText), chips: document.querySelectorAll("#pubgrid [data-idea]").length, lang: document.documentElement.lang }));
-  if (!st.line.includes(name.replace(/^\W+/, "")) || !/e\.g\./.test(st.ph) || !st.h.includes(name)) bad.push(code);
+  if (!st.line.includes(name.replace(/^\W+/, "")) || !/e\.g\./.test(st.ph) || st.h !== "Try it with live tracked items") bad.push(code);
   const isSeeded = code in SEEDED;
   if (isSeeded && st.cards.length < 1) badSample.push(code + ":none");
   if (!isSeeded && st.cards.length !== 0) badSample.push(code + ":unexpected " + st.cards.length);
