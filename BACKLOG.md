@@ -42,3 +42,4 @@ Priority: P0 must do before the application link is shared; P1 next; P2 only wit
 18. Email or web-push alerts while the page is closed. Needs a small owned endpoint and stored subscriptions, so it must be opt-in and labelled as the one place DropWatch holds data.
 19. CSV import (backup restore is JSON only).
 20. 90-day average in the deal rule (the rule uses the 30-day low and median only).
+21. Replace free relays with an owned endpoint (r.jina.ai now returns 401 to the CI runner). Needs a Cloudflare or similar account under the owner's name.

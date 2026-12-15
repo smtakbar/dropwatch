@@ -1,10 +1,12 @@
 # DropWatch validation report
 
-Run: 2026-11-05T09:51:45.924Z against https://smtakbar.github.io/dropwatch/ (headless Chrome on a GitHub Actions runner, Playwright, axe-core, Lighthouse). Raw files: `reports/`. Re-run any time with the "Validate live site" workflow.
+Last full run: 2026-12-15 (the per-check table below is from the 2026-11-05 run, 53 of 53) against https://smtakbar.github.io/dropwatch/ (headless Chrome on a GitHub Actions runner, Playwright, axe-core, Lighthouse). Raw files: `reports/`. Re-run any time with the "Validate live site" workflow.
 
 ## Result
 
-53 of 53 checks pass. This is one run, not a guarantee: store pages and the public relays change, so price fetch can fail on another day. Price tests used 6 real products from 4 Australian retailers plus one Indian retailer (Vijay Sales).
+**2026-12-15 run: 58 of 66 checks pass.** All 13 new checks for this release (L1 to L13: hero copy, preview, validation, backup and restore, badges, compare strip, refund tracker, .ics reminder, bookmarklet import) pass, as do the 3 older checks that the copy changes broke and I fixed (A7, E2, G2). The 8 failures are live price reads (B0, B2 to B6, B9, G9). Cause, measured with `scripts/probe5.mjs` (`reports/probe5.json`): the relay r.jina.ai returned HTTP 401 "AuthenticationRequiredError" for all 6 product pages when called from the GitHub runner. This is not caused by the UI changes. I cannot tell from here whether visitors' own browsers are blocked the same way, so price reading in the browser should be treated as unreliable until an owned relay replaces the free ones.
+
+Earlier result (2026-11-05): 53 of 53 checks pass. This is one run, not a guarantee: store pages and the public relays change, so price fetch can fail on another day. Price tests used 6 real products from 4 Australian retailers plus one Indian retailer (Vijay Sales).
 
 ## History of this suite
 
