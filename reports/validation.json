@@ -1,13 +1,13 @@
 {
  "site": "https://smtakbar.github.io/dropwatch/",
- "ranAt": "2026-12-15T07:01:02.374Z",
+ "ranAt": "2026-12-15T07:25:34.273Z",
  "totalChecks": 66,
- "passed": 54,
+ "passed": 58,
  "fetchTimings": [
   {
    "store": "JB Hi-Fi",
    "ok": true,
-   "secs": 28
+   "secs": 52
   },
   {
    "store": "Scorptec",
@@ -88,9 +88,9 @@
    "id": "A7",
    "area": "First run",
    "check": "Demo mode or sample data offered on an empty list",
-   "pass": false,
-   "severity": "major",
-   "detail": "empty list shows only a text prompt"
+   "pass": true,
+   "severity": "-",
+   "detail": ""
   },
   {
    "id": "A8",
@@ -130,7 +130,7 @@
    "check": "Track JB Hi-Fi product and read a price",
    "pass": true,
    "severity": "-",
-   "detail": "28s"
+   "detail": "52s"
   },
   {
    "id": "B2",
@@ -178,7 +178,7 @@
    "check": "At least 5 of 6 real products return a price in the browser",
    "pass": false,
    "severity": "blocker",
-   "detail": "1/6 succeeded; median 28s"
+   "detail": "1/6 succeeded; median 52s"
   },
   {
    "id": "B6b",
@@ -250,7 +250,7 @@
    "check": "Price history accumulates across refreshes",
    "pass": true,
    "severity": "-",
-   "detail": "107 point(s)"
+   "detail": "212 point(s)"
   },
   {
    "id": "E1",
@@ -264,9 +264,9 @@
    "id": "E2",
    "area": "Mobile",
    "check": "Tap targets at least 40px tall",
-   "pass": false,
-   "severity": "minor",
-   "detail": "[{\"t\":\"bookmark button\",\"w\":104,\"h\":14}]"
+   "pass": true,
+   "severity": "-",
+   "detail": "[]"
   },
   {
    "id": "G1",
@@ -280,9 +280,9 @@
    "id": "G2",
    "area": "Regions",
    "check": "Switching region updates heading, search hint, example text and store list for all 13",
-   "pass": false,
-   "severity": "major",
-   "detail": "AU,US,GB,CA,DE,FR,JP,IN,SG,NZ,AE,BR,KR"
+   "pass": true,
+   "severity": "-",
+   "detail": ""
   },
   {
    "id": "G3",
@@ -312,8 +312,8 @@
    "id": "G6",
    "area": "Regions",
    "check": "India: add a Vijay Sales sample and read a price in rupees",
-   "pass": false,
-   "severity": "major",
+   "pass": true,
+   "severity": "-",
    "detail": ""
   },
   {
