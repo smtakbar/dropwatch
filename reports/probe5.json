@@ -1,0 +1,50 @@
+[
+ {
+  "u": "https://www.jbhifi.com.au/products/remington-all-in-1-titanium-grooming-system",
+  "status": 401,
+  "ms": 156,
+  "bytes": 343,
+  "hasPrice": false,
+  "head": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor"
+ },
+ {
+  "u": "https://www.scorptec.com.au/product/hard-drives-&-ssds/solid-state-drives-(ssd)/100601-mz-v9p1t0bw",
+  "status": 401,
+  "ms": 131,
+  "bytes": 343,
+  "hasPrice": false,
+  "head": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor"
+ },
+ {
+  "u": "https://www.thegoodguys.com.au/sony-premium-noise-cancelling-headphones-pink-wh1000xm5p",
+  "status": 401,
+  "ms": 43,
+  "bytes": 343,
+  "hasPrice": false,
+  "head": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor"
+ },
+ {
+  "u": "https://www.umart.com.au/product/logitech-g502-lightspeed-wireless-gaming-mouse-910-005569-51898",
+  "status": 401,
+  "ms": 106,
+  "bytes": 343,
+  "hasPrice": false,
+  "head": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor"
+ },
+ {
+  "u": "https://www.jbhifi.com.au/products/ps5-playstation-5-slim-console",
+  "status": 401,
+  "ms": 99,
+  "bytes": 343,
+  "hasPrice": false,
+  "head": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor"
+ },
+ {
+  "u": "https://www.scorptec.com.au/product/memory/ddr5-desktop-memory/103569-cmk32gx5m2e6000c36",
+  "status": 401,
+  "ms": 113,
+  "bytes": 343,
+  "hasPrice": false,
+  "head": "{\"data\":null,\"code\":401,\"name\":\"AuthenticationRequiredError\",\"status\":40103,\"message\":\"You have been blocked from perfor"
+ }
+]
