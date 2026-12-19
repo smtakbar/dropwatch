@@ -3866,3 +3866,37 @@ timestamp,id,store,outcome
 2026-12-19T05:27:17.430Z,kr-danawa-mx3s,Danawa (lowest listed),http_403
 2026-12-19T05:27:17.430Z,jp-kakaku-xm5,Kakaku.com (lowest listed),ok
 2026-12-19T05:27:17.430Z,jp-kakaku-mx3s,Kakaku.com (lowest listed),ok
+2026-12-19T12:31:10.444Z,jb-remington-all-in-1,JB Hi-Fi,ok
+2026-12-19T12:31:10.444Z,sc-990pro-1tb,Scorptec,http_403
+2026-12-19T12:31:10.444Z,tgg-sony-xm5,The Good Guys,ok
+2026-12-19T12:31:10.444Z,jb-ps5-slim,JB Hi-Fi,ok
+2026-12-19T12:31:10.444Z,jb-switch2-zelda,JB Hi-Fi,no_price
+2026-12-19T12:31:10.444Z,sc-crucial-t500-2tb,Scorptec,http_403
+2026-12-19T12:31:10.444Z,sc-corsair-ddr5-6000,Scorptec,http_403
+2026-12-19T12:31:10.444Z,sc-corsair-ddr5-5200,Scorptec,http_403
+2026-12-19T12:31:10.444Z,um-990pro-2tb,Umart,ok
+2026-12-19T12:31:10.444Z,um-g502-lightspeed,Umart,ok
+2026-12-19T12:31:10.444Z,um-g502x-black,Umart,ok
+2026-12-19T12:31:10.444Z,cc-mx-master-3s-mac,Centrecom,http_403
+2026-12-19T12:31:10.444Z,in-vs-xm5,Vijay Sales,ok
+2026-12-19T12:31:10.444Z,in-vs-mx3s,Vijay Sales,ok
+2026-12-19T12:31:10.444Z,in-vs-ps5-disc,Vijay Sales,ok
+2026-12-19T12:31:10.444Z,in-vs-ps5-digital,Vijay Sales,ok
+2026-12-19T12:31:10.444Z,in-vs-airpods5,Vijay Sales,ok
+2026-12-19T12:31:10.444Z,sg-courts-xm5,Courts,ok
+2026-12-19T12:31:10.444Z,sg-courts-mx3s,Courts,ok
+2026-12-19T12:31:10.444Z,sg-courts-990,Courts,ok
+2026-12-19T12:31:10.444Z,sg-ch-xm5,Challenger,ok
+2026-12-19T12:31:10.444Z,sg-ch-mx3s,Challenger,no_price
+2026-12-19T12:31:10.444Z,sg-ch-990,Challenger,ok
+2026-12-19T12:31:10.444Z,fr-ldlc-xm5,LDLC,error_typeerror
+2026-12-19T12:31:10.444Z,fr-ldlc-990-1,LDLC,error_typeerror
+2026-12-19T12:31:10.444Z,fr-ldlc-990-2,LDLC,error_typeerror
+2026-12-19T12:31:10.444Z,br-kabum-xm5,KaBuM,ok
+2026-12-19T12:31:10.444Z,br-kabum-990-1,KaBuM,ok
+2026-12-19T12:31:10.444Z,br-kabum-990-2,KaBuM,ok
+2026-12-19T12:31:10.444Z,br-kabum-mx3s,KaBuM,ok
+2026-12-19T12:31:10.444Z,kr-danawa-990,Danawa (lowest listed),ok
+2026-12-19T12:31:10.444Z,kr-danawa-mx3s,Danawa (lowest listed),ok
+2026-12-19T12:31:10.444Z,jp-kakaku-xm5,Kakaku.com (lowest listed),ok
+2026-12-19T12:31:10.444Z,jp-kakaku-mx3s,Kakaku.com (lowest listed),ok
