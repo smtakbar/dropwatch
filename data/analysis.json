@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-22T09:31:08.349Z",
+ "generatedAt": "2026-12-23T09:04:26.160Z",
  "method": "Bootstrap Monte Carlo. Each simulated path resamples this product's own observed log price changes between consecutive readings, with replacement, for the horizon. We report the share of paths that touch a price at least 10% below the latest price within 14 days.",
  "assumptions": [
   "Future price changes look like past ones for the same product (stationary, independent of time of year).",
@@ -15,13 +15,13 @@
  "products": {
   "jb-remington-all-in-1": {
    "status": "ok",
-   "probability": 0.406,
+   "probability": 0.4,
    "current": 23,
    "target": 20.7,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 123,
-   "spanDays": 46.8,
+   "readings": 126,
+   "spanDays": 48.1,
    "nonzeroChanges": 3
   },
   "sc-990pro-1tb": {
@@ -37,19 +37,19 @@
   },
   "tgg-sony-xm5": {
    "status": "ok",
-   "probability": 0.421,
+   "probability": 0.419,
    "current": 369,
    "target": 332.1,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 123,
-   "spanDays": 46.8,
+   "readings": 126,
+   "spanDays": 48.1,
    "nonzeroChanges": 4
   },
   "jb-ps5-slim": {
    "status": "no_price_changes_observed",
-   "readings": 119,
-   "spanDays": 46.8
+   "readings": 122,
+   "spanDays": 48.1
   },
   "sc-crucial-t500-2tb": {
    "status": "no_price_changes_observed",
@@ -74,44 +74,44 @@
   },
   "um-990pro-2tb": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48.1
   },
   "um-g502-lightspeed": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48.1
   },
   "um-g502x-black": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48.1
   },
   "in-vs-xm5": {
    "status": "ok",
-   "probability": 0.478,
-   "current": 25990,
-   "target": 23391,
+   "probability": 0.558,
+   "current": 22990,
+   "target": 20691,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 121,
-   "spanDays": 46.8,
-   "nonzeroChanges": 6
+   "readings": 124,
+   "spanDays": 48,
+   "nonzeroChanges": 7
   },
   "in-vs-mx3s": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48
   },
   "in-vs-ps5-disc": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48
   },
   "in-vs-ps5-digital": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48
   },
   "in-vs-airpods5": {
    "status": "ok",
@@ -120,35 +120,35 @@
    "target": 13410,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 121,
-   "spanDays": 46.8,
+   "readings": 124,
+   "spanDays": 48,
    "nonzeroChanges": 4
   },
   "sg-courts-xm5": {
    "status": "ok",
-   "probability": 0.231,
+   "probability": 0.226,
    "current": 329,
    "target": 296.1,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 121,
-   "spanDays": 46.8,
+   "readings": 124,
+   "spanDays": 48,
    "nonzeroChanges": 2
   },
   "sg-courts-mx3s": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48
   },
   "sg-courts-990": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48
   },
   "sg-ch-xm5": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48
   },
   "sg-ch-mx3s": {
    "status": "no_price_changes_observed",
@@ -157,18 +157,18 @@
   },
   "sg-ch-990": {
    "status": "no_price_changes_observed",
-   "readings": 121,
-   "spanDays": 46.8
+   "readings": 124,
+   "spanDays": 48
   },
   "fr-ldlc-xm5": {
    "status": "ok",
-   "probability": 0.027,
+   "probability": 0.028,
    "current": 299.95,
    "target": 269.95,
    "horizonDays": 14,
    "steps": 35,
-   "readings": 117,
-   "spanDays": 46.8,
+   "readings": 119,
+   "spanDays": 47.7,
    "nonzeroChanges": 2
   },
   "fr-ldlc-990-1": {
@@ -178,8 +178,8 @@
    "target": 251.95,
    "horizonDays": 14,
    "steps": 35,
-   "readings": 118,
-   "spanDays": 46.8,
+   "readings": 120,
+   "spanDays": 47.7,
    "nonzeroChanges": 1
   },
   "fr-ldlc-990-2": {
@@ -189,8 +189,8 @@
    "target": 539.96,
    "horizonDays": 14,
    "steps": 35,
-   "readings": 118,
-   "spanDays": 46.8,
+   "readings": 120,
+   "spanDays": 47.7,
    "nonzeroChanges": 1
   },
   "br-kabum-xm5": {
@@ -200,14 +200,14 @@
    "target": 2429.99,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 120,
-   "spanDays": 46.8,
+   "readings": 123,
+   "spanDays": 48,
    "nonzeroChanges": 1
   },
   "br-kabum-990-1": {
    "status": "no_price_changes_observed",
-   "readings": 120,
-   "spanDays": 46.8
+   "readings": 123,
+   "spanDays": 48
   },
   "br-kabum-990-2": {
    "status": "ok",
@@ -216,57 +216,57 @@
    "target": 3815.1,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 120,
-   "spanDays": 46.8,
+   "readings": 123,
+   "spanDays": 48,
    "nonzeroChanges": 1
   },
   "br-kabum-mx3s": {
    "status": "no_price_changes_observed",
-   "readings": 120,
-   "spanDays": 46.8
+   "readings": 123,
+   "spanDays": 48
   },
   "kr-danawa-990": {
    "status": "ok",
    "probability": 0,
-   "current": 395290,
-   "target": 355761,
+   "current": 395310,
+   "target": 355779,
    "horizonDays": 14,
-   "steps": 28,
-   "readings": 90,
-   "spanDays": 44.3,
-   "nonzeroChanges": 52
+   "steps": 26,
+   "readings": 91,
+   "spanDays": 48,
+   "nonzeroChanges": 53
   },
   "kr-danawa-mx3s": {
    "status": "ok",
-   "probability": 0.123,
-   "current": 119000,
-   "target": 107100,
+   "probability": 0.087,
+   "current": 126870,
+   "target": 114183,
    "horizonDays": 14,
-   "steps": 28,
-   "readings": 90,
-   "spanDays": 44.3,
-   "nonzeroChanges": 52
+   "steps": 26,
+   "readings": 91,
+   "spanDays": 48,
+   "nonzeroChanges": 53
   },
   "jp-kakaku-xm5": {
    "status": "ok",
    "probability": 0.008,
-   "current": 30356,
-   "target": 27320.4,
+   "current": 30246,
+   "target": 27221.4,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 121,
-   "spanDays": 46.8,
-   "nonzeroChanges": 64
+   "readings": 124,
+   "spanDays": 48,
+   "nonzeroChanges": 66
   },
   "jp-kakaku-mx3s": {
    "status": "ok",
-   "probability": 0.435,
+   "probability": 0.432,
    "current": 16980,
    "target": 15282,
    "horizonDays": 14,
    "steps": 36,
-   "readings": 121,
-   "spanDays": 46.8,
+   "readings": 124,
+   "spanDays": 48,
    "nonzeroChanges": 8
   }
  }
